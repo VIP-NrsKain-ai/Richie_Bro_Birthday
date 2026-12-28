@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071329"><title>Make a Wish | Richie Bhaya</title>
+<style>
+:root{--gold:#f4d58a;--navy:#061126}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff4d8;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#1a365e,#0a1b37 45%,#040b19);overflow-x:hidden}
+canvas,#confetti{position:fixed;inset:0;pointer-events:none}#stars{z-index:0}#fx{z-index:4}#confetti{z-index:5;overflow:hidden}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px 14px}
+.panel{width:min(850px,100%);text-align:center;padding:clamp(28px,6vw,62px) 20px;border:1px solid #f4d58a77;border-radius:25px;background:linear-gradient(145deg,#102546e8,#040d1eeF);box-shadow:0 0 55px #0009;position:relative}
+.panel:after{content:"";position:absolute;inset:9px;border:1px solid #e4c47738;border-radius:17px;pointer-events:none}
+.hidden{display:none!important}.eyebrow{font:11px Arial;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(42px,9vw,78px);line-height:1;margin:20px 0;color:var(--gold);text-shadow:0 0 22px #e7bd6380}
+.name{font-size:clamp(23px,5vw,39px);color:#fff0c5;margin:20px 0}.sub{font-size:clamp(16px,2.6vw,21px);line-height:1.7;max-width:650px;margin:auto}
+.rule{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+button{border:1px solid var(--gold);border-radius:99px;padding:14px 24px;margin:20px 6px 0;background:linear-gradient(120deg,#f4d58a,#bd8a35);color:#17213a;font:bold 12px Arial;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+button.alt{background:transparent;color:var(--gold)}.hint{font:10px Arial;letter-spacing:.16em;color:#cbb98e;margin-top:16px}
+.cake-wrap{height:235px;width:min(310px,85vw);margin:22px auto 0;position:relative;display:grid;place-items:end center}
+.cake{width:230px;height:150px;position:relative;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 14px #0008)}
+.plate{position:absolute;bottom:0;left:-28px;width:286px;height:18px;border-radius:50%;background:linear-gradient(#f9e6b5,#98703b)}
+.tier{position:absolute;left:0;width:230px;border-radius:12px 12px 17px 17px;background:linear-gradient(90deg,#b67b3a,#f4d9a0 25%,#d9ad68 70%,#98602c);border-bottom:8px solid #8b542b}
+.bottom{height:76px;bottom:12px}.top{width:166px;left:32px;height:62px;bottom:82px;background:linear-gradient(90deg,#c28c49,#fff0c4 30%,#d8aa62)}
+.icing{height:16px;background:#fff0c8;border-radius:12px 12px 50% 50%}.top .icing{height:13px}
+.candle{position:absolute;z-index:2;bottom:143px;left:calc(50% - 5px);width:10px;height:44px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff0c8 0 6px,#bd8d48 6px 11px)}
+.flame{position:absolute;top:-22px;left:-2px;width:14px;height:22px;border-radius:60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff8be 0 18%,#ffc34f 40%,#ff7a28 72%,transparent 74%);filter:drop-shadow(0 0 10px #ffb52e);animation:flicker .18s infinite alternate}
+.unlit .flame{opacity:0}@keyframes flicker{to{transform:rotate(5deg) scale(.9)}}@keyframes float{50%{transform:translateY(-8px)}}
+.message{font-size:clamp(17px,2.8vw,21px);line-height:1.85;max-width:680px;margin:18px auto;color:#f7e8c8}.sign{color:var(--gold);font-style:italic;font-size:20px}
+footer{position:relative;z-index:1;text-align:center;padding:0 10px 22px;color:#b5a47d;font:10px Arial;letter-spacing:.15em}
+.piece{position:absolute;top:-20px;width:8px;height:13px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:.1}}
+@media(max-width:480px){.panel{border-radius:19px}.cake-wrap{transform:scale(.9);margin:12px auto 0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head><body>
+<canvas id="stars"></canvas><canvas id="fx"></canvas><div id="confetti"></div>
+<main>
+<section class="panel" id="intro">
+<div class="eyebrow">A little midnight magic awaits</div><h1>MAKE A<br>WISH</h1><div class="rule"></div>
+<p class="sub">Tonight, the stars shine a little brighter for someone truly special.</p>
+<div class="name">First Brother From Another Mother</div><p class="sub">A royal birthday surprise for</p>
+<div class="name">♛ RICHIE BHAYA ♛</div><button id="begin">Open Your Surprise</button>
+<div class="hint">TURN YOUR SOUND ON FOR A LITTLE MAGIC</div></section>
+<section class="panel hidden" id="birthday">
+<div class="eyebrow">A celebration written in the stars</div><h1>HAPPY<br>BIRTHDAY</h1><div class="name">♛ RICHIE BHAYA ♛</div>
+<div class="cake-wrap"><div class="cake unlit" id="cake"><div class="candle"><div class="flame"></div></div><div class="tier bottom"><div class="icing"></div></div><div class="tier top"><div class="icing"></div></div><div class="plate"></div></div></div>
+<p class="message">May your life always be filled with happiness, success, good health and unforgettable adventures. Keep shining, keep winning, and never stop being the amazing person you are. Here's to another year of legendary memories, laughter and big dreams!</p>
+<div class="sign">With respect, love &amp; brotherhood.</div><div class="rule"></div>
+<button id="light">Light the candles</button><button class="alt" id="celebrate">Celebrate ✦</button><div class="hint">MAKE A WISH… THE NIGHT IS YOURS</div>
+</section></main><footer>MADE WITH ✦ FOR RICHIE BHAYA</footer>
+<script>
+const $=id=>document.getElementById(id),sc=$('stars'),sx=sc.getContext('2d'),fc=$('fx'),fx=fc.getContext('2d');let stars=[],bits=[],audio=null,music=false;
+function resize(){[sc,fc].forEach(c=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';});sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);fx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(150,innerWidth/5)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random(),v:.004+Math.random()*.01}));}
+addEventListener('resize',resize);resize();
+function starLoop(){sx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<.15)s.v*=-1;sx.globalAlpha=s.a;sx.fillStyle='#ffe7a8';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()});sx.globalAlpha=1;requestAnimationFrame(starLoop)}starLoop();
+function burst(x,y){for(let i=0;i<65;i++){let a=Math.random()*7,s=Math.random()*3+1;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:['#ffe7a8','#f2bd55','#fff','#d5a6ff','#8fd9ff'][i%5]})}}
+function loop(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(p=>p.life>0);bits.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.014;fx.globalAlpha=p.life;fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2,0,7);fx.fill()});fx.globalAlpha=1;requestAnimationFrame(loop)}loop();
+function confetti(){let box=$('confetti');box.innerHTML='';for(let i=0;i<110;i++){let e=document.createElement('i');e.className='piece';e.style.left=Math.random()*100+'%';e.style.background=['#f4d58a','#fff0c8','#c99a42','#9bb9e8'][i%4];e.style.animationDuration=3+Math.random()*4+'s';e.style.animationDelay=Math.random()*1.2+'s';box.append(e)}setTimeout(()=>box.innerHTML='',8000)}
+function note(freq,t,d,type='sine',vol=.02){let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.05)}
+function musicStart(){if(music)return;let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();audio.resume();music=true;let chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]],n=0;function play(){if(!music)return;let t=audio.currentTime;chords[n%4].forEach((f,i)=>{note(f,t+i*.09,3.4,'sine',.018);note(f*2,t+i*.12,2.2,'triangle',.009)});note([523.25,587.33,659.25,783.99][n%4],t+.25,1.6,'sine',.025);n++;setTimeout(play,2600)}play()}
+$('begin').onclick=()=>{musicStart();$('intro').classList.add('hidden');$('birthday').classList.remove('hidden');burst(innerWidth/2,innerHeight*.25);confetti()};
+$('light').onclick=()=>{$('cake').classList.remove('unlit');$('light').textContent='Candles are glowing ✦';musicStart();burst(innerWidth/2,innerHeight*.45)};
+$('celebrate').onclick=()=>{musicStart();confetti();for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6+30),i*260)};
+</script></body></html>
